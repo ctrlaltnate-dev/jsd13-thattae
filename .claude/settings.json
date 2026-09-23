@@ -5,7 +5,13 @@
       "Bash(grep -n \"clientUrl\\\\|payment_method_types\\\\|paymentMethod: \\\\\"CREDIT_CARD\\\\\"\\\\|session.payment_status\\\\|const { orderId, sessionId }\" routes/v2/checkout.routes.js)",
       "Bash(node --input-type=module -e ' *)",
       "Bash(node --input-type=module -e \"import {todayIso} from './src/utils/dateFormatter.js'; console.log\\('todayIso:',todayIso\\(\\)\\)\")",
-      "Bash(node --env-file=.env -e \"const k=process.env.STRIPE_SECRET_KEY||'';console.log\\('key type:',k.slice\\(0,8\\)\\)\")"
+      "Bash(node --env-file=.env -e \"const k=process.env.STRIPE_SECRET_KEY||'';console.log\\('key type:',k.slice\\(0,8\\)\\)\")",
+      "Bash(node \"C:/Users/ctrlaltnate-HP/AppData/Local/Temp/claude/e--PJ-G4-SP2/8905e916-5e06-4a5f-a6e1-804e1a5cbd4c/scratchpad/menucard-soldout.cjs\" MenuCard.jsx)",
+      "Bash(node C:/Users/ctrlaltnate-HP/AppData/Local/Temp/claude/e--PJ-G4-SP2/8905e916-5e06-4a5f-a6e1-804e1a5cbd4c/scratchpad/menucard-soldout.cjs MenuCard.jsx)",
+      "Bash(node \"C:/Users/ctrlaltnate-HP/AppData/Local/Temp/claude/e--PJ-G4-SP2/8905e916-5e06-4a5f-a6e1-804e1a5cbd4c/scratchpad/cartitem-stock.cjs\" CartItem.jsx)",
+      "Bash(node \"C:/Users/ctrlaltnate-HP/AppData/Local/Temp/claude/e--PJ-G4-SP2/8905e916-5e06-4a5f-a6e1-804e1a5cbd4c/scratchpad/cart-stock.cjs\" Cart.jsx)",
+      "Bash(node --env-file=.env --input-type=module -e ' *)",
+      "Bash(netstat -ano)"
     ]
   }
 }
