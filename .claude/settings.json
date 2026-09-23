@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(grep -n \"clientUrl\\\\|payment_method_types\\\\|paymentMethod: \\\\\"CREDIT_CARD\\\\\"\\\\|session.payment_status\\\\|const { orderId, sessionId }\" routes/v2/checkout.routes.js)",
+      "Bash(node --input-type=module -e ' *)",
+      "Bash(node --input-type=module -e \"import {todayIso} from './src/utils/dateFormatter.js'; console.log\\('todayIso:',todayIso\\(\\)\\)\")",
+      "Bash(node --env-file=.env -e \"const k=process.env.STRIPE_SECRET_KEY||'';console.log\\('key type:',k.slice\\(0,8\\)\\)\")"
+    ]
+  }
+}
