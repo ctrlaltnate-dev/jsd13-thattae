@@ -426,3 +426,21 @@ a {
 
 
 
+
+/* ปุ่มทุกปุ่มเป็นรูปมือเมื่อชี้ (Tailwind v4 ตั้ง cursor ของ button เป็น default) — ปุ่มที่กดไม่ได้เป็นรูปห้าม */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  select:not(:disabled),
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}

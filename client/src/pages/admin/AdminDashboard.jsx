@@ -91,6 +91,17 @@ function EditPencilIcon({ className = "h-3.5 w-3.5" }) {
   );
 }
 
+// สถานะคำสั่งซื้อภาษาไทย (ตรงกับหน้าจัดการคำสั่งซื้อ)
+const ORDER_STATUS_TH = {
+  PENDING: "ยังไม่ชำระเงิน",
+  PROCESSING: "กำลังดำเนินการ",
+  PAID: "ชำระเงินแล้ว",
+  PREPARING: "กำลังเตรียมจัดส่ง",
+  SHIPPED: "จัดส่งแล้ว",
+  DELIVERED: "จัดส่งสำเร็จ",
+  CANCELLED: "ยกเลิกแล้ว",
+};
+
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
@@ -126,8 +137,8 @@ export default function AdminDashboard() {
             customerName: o.shippingAddress?.fullName || o.customerName || "ลูกค้าทั่วไป",
             dishName: o.items?.[0]?.productName || o.dishName || "ชุดทำอาหาร",
             price: o.grandTotal || o.itemsSubtotal || o.price || 0,
-            status: o.status === "PAID" ? "ชำระเงินแล้ว" : o.status === "PREPARING" ? "กำลังเตรียมจัดส่ง" : o.status === "SHIPPED" || o.status === "DELIVERED" ? "จัดส่งสำเร็จ" : o.status || "รอดำเนินการ",
-            statusType: o.status === "PAID" ? "paid" : o.status === "PREPARING" ? "processing" : o.status === "SHIPPED" || o.status === "DELIVERED" ? "completed" : "pending",
+            status: ORDER_STATUS_TH[String(o.status || "").toUpperCase()] || "รอดำเนินการ",
+            statusType: o.status === "PAID" ? "paid" : o.status === "PREPARING" || o.status === "PROCESSING" ? "processing" : o.status === "SHIPPED" || o.status === "DELIVERED" ? "completed" : "pending",
             date: o.createdAt ? formatDate(o.createdAt) : "วันนี้",
           })));
       }

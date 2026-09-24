@@ -12,12 +12,41 @@ const ELEMENT_OPTIONS = ["ดิน", "น้ำ", "ลม", "ไฟ"];
 const filterClass =
   "rounded-lg border border-[#f1ead7] bg-white p-2 text-sm text-[#4c1f08] focus:border-[#4c1f08] focus:outline-none focus:ring-2 focus:ring-[#f1ead7]";
 
+// จำนวนชุดที่ขายได้ = คำนวณจากสต็อกวัตถุดิบของภาค (availability) ถ้าไม่มีใช้ quantity
+const stockOf = (p) => {
+  const kits = p.availability?.availableKits;
+  return kits === null || kits === undefined ? Number(p.quantity) || 0 : Number(kits) || 0;
+};
+// หมด = วัตถุดิบไม่พอ หรือจำนวนชุดเหลือ 0
+const isSoldOut = (p) => getStockStatus(p).soldOut || stockOf(p) <= 0;
+
+// ป้ายธาตุเด่น (SVG + สี)
+const ELEMENT_STYLE = {
+  ดิน: { cls: "bg-amber-50 text-amber-800 border-amber-200", path: "m8 3 4 8 5-5 5 15H2L8 3z" },
+  น้ำ: { cls: "bg-sky-50 text-sky-800 border-sky-200", path: "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" },
+  ลม: { cls: "bg-emerald-50 text-emerald-800 border-emerald-200", path: "M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" },
+  ไฟ: { cls: "bg-rose-50 text-rose-800 border-rose-200", path: "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" },
+};
+function ElementPill({ element }) {
+  const style = ELEMENT_STYLE[element];
+  if (!style) return <span className="text-xs text-stone-400">-</span>;
+  return (
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style.cls}`}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
+        <path d={style.path} />
+      </svg>
+      ธาตุ{element}
+    </span>
+  );
+}
+
 // ค่าที่ใช้เรียงแต่ละคอลัมน์
 const SORT_GETTERS = {
+  element: (p) => p.dominantElement || "",
   name: (p) => p.nameTh || p.name || "",
   region: (p) => p.regionNameTh || regionMap[p.region] || p.region || "",
   price: (p) => Number(p.price) || 0,
-  stock: (p) => Number(p.quantity) || 0,
+  stock: stockOf,
   updated: (p) => (p.updatedAt ? new Date(p.updatedAt).getTime() : null),
 };
 function PlusIcon({ className = "h-4 w-4" }) {
@@ -45,9 +74,10 @@ function AdminProductList() {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
       if (region && p.region !== region) return false;
-      if (element && p.dominantElement !== element && !(p.elementSuitability || []).includes(element)) return false;
+      // กรองตามธาตุเด่น (ธาตุที่คะแนนสูงสุดของจาน)
+      if (element && p.dominantElement !== element) return false;
       if (stockFilter) {
-        const soldOut = getStockStatus(p).soldOut;
+        const soldOut = isSoldOut(p);
         if (stockFilter === "soldout" && !soldOut) return false;
         if (stockFilter === "instock" && soldOut) return false;
       }
@@ -138,7 +168,7 @@ function AdminProductList() {
         <select value={element} onChange={(e) => setElement(e.target.value)} className={filterClass}>
           <option value="">ทุกธาตุ</option>
           {ELEMENT_OPTIONS.map((el) => (
-            <option key={el} value={el}>ธาตุ{el}</option>
+            <option key={el} value={el}>ธาตุเด่น: {el}</option>
           ))}
         </select>
         <select value={stockFilter} onChange={(e) => setStockFilter(e.target.value)} className={filterClass}>
@@ -169,13 +199,14 @@ function AdminProductList() {
 
       <div className="rounded-xl border border-[#f1ead7] bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto custom-scrollbar">
-          <div className="min-w-[760px]">
+          <div className="min-w-[880px]">
             {/* หัวตาราง ตรึงอยู่กับที่ด้านบน ไม่มี scrollbar กวนสายตา */}
             <div className="border-b border-[#dfd1c1] bg-[#f1ead7] px-4 py-3.5 text-sm font-semibold text-[#4c1f08]">
-              <div className="grid grid-cols-[64px_1fr_120px_100px_90px_140px] items-center gap-3">
+              <div className="grid grid-cols-[64px_1fr_110px_100px_90px_100px_140px] items-center gap-3">
                 <div>รูปภาพ</div>
                 <div><SortHeader label="ชื่อเมนู" sortKey="name" {...headerProps} /></div>
                 <div><SortHeader label="ภูมิภาค" sortKey="region" {...headerProps} /></div>
+                <div><SortHeader label="ธาตุเด่น" sortKey="element" {...headerProps} /></div>
                 <div><SortHeader label="ราคา (บาท)" sortKey="price" {...headerProps} /></div>
                 <div><SortHeader label="สต็อก (ชุด)" sortKey="stock" {...headerProps} /></div>
                 <div className="text-center">การจัดการ</div>
@@ -188,7 +219,7 @@ function AdminProductList() {
                 Array.from({ length: 6 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-[64px_1fr_120px_100px_90px_140px] items-center gap-3 py-3 animate-pulse"
+                    className="grid grid-cols-[64px_1fr_110px_100px_90px_100px_140px] items-center gap-3 py-3 animate-pulse"
                   >
                     <div className="skeleton-warm h-12 w-12 rounded-lg" />
                     <div className="space-y-1.5">
@@ -197,6 +228,9 @@ function AdminProductList() {
                     </div>
                     <div>
                       <div className="skeleton-warm h-4 w-16 rounded" />
+                    </div>
+                    <div>
+                      <div className="skeleton-warm h-5 w-16 rounded-full" />
                     </div>
                     <div>
                       <div className="skeleton-warm h-4 w-14 rounded" />
@@ -224,7 +258,7 @@ function AdminProductList() {
                   return (
                     <div
                       key={prodId}
-                      className="grid grid-cols-[64px_1fr_120px_100px_90px_140px] items-center gap-3 py-3 text-sm transition-colors hover:bg-[#fff8f5]"
+                      className="grid grid-cols-[64px_1fr_110px_100px_90px_100px_140px] items-center gap-3 py-3 text-sm transition-colors hover:bg-[#fff8f5]"
                     >
                       {/* รูปภาพ */}
                       <div>
@@ -254,6 +288,11 @@ function AdminProductList() {
                         {product.regionNameTh || product.region}
                       </div>
 
+                      {/* ธาตุเด่น */}
+                      <div>
+                        <ElementPill element={product.dominantElement} />
+                      </div>
+
                       {/* ราคา (บาท) */}
                       <div className="text-[#6b3215] font-medium">
                         {Number(product.price)?.toLocaleString()}
@@ -261,8 +300,8 @@ function AdminProductList() {
 
                       {/* สต็อก (ชุด) */}
                       <div className="text-[#6b3215]">
-                        {product.quantity}
-                        {getStockStatus(product).soldOut && (
+                        {stockOf(product).toLocaleString()}
+                        {isSoldOut(product) && (
                           <span className="ml-1.5 rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">หมด</span>
                         )}
                       </div>
