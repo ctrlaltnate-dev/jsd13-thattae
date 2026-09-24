@@ -21,60 +21,59 @@ function PointsRedeemBox({ availablePoints, maxRedeem, pointsToRedeem, onChange,
             มี {availablePoints.toLocaleString()} เบี้ย • {REDEEM.POINTS_PER_BAHT} เบี้ย = ฿1
           </p>
         </div>
-        {canUse && (
-          <button
-            type="button"
-            onClick={() => onChange(pointsToRedeem === maxRedeem ? 0 : maxRedeem)}
-            className="shrink-0 rounded-full border border-[#8d593a] px-3 py-1 text-[11px] font-bold text-[#8d593a] hover:bg-[#f6ede5] transition-colors cursor-pointer"
-          >
-            {pointsToRedeem === maxRedeem ? "ไม่ใช้เบี้ย" : `ใช้ทั้งหมด (${maxRedeem.toLocaleString()})`}
-          </button>
-        )}
+        <button
+          type="button"
+          disabled={!canUse}
+          onClick={() => onChange(pointsToRedeem === maxRedeem ? 0 : maxRedeem)}
+          className="shrink-0 rounded-full border border-[#8d593a] px-3 py-1 text-[11px] font-bold text-[#8d593a] hover:bg-[#f6ede5] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {canUse && pointsToRedeem === maxRedeem ? "ไม่ใช้เบี้ย" : `ใช้ทั้งหมด (${maxRedeem.toLocaleString()})`}
+        </button>
       </div>
 
-      {canUse ? (
-        <>
-          <div className="mt-3 flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="ลดเบี้ย 10"
-              disabled={pointsToRedeem <= 0}
-              onClick={() => onChange(clamp(pointsToRedeem - step))}
-              className="h-9 w-9 shrink-0 rounded-full border border-[#d9cbbd] text-lg font-bold text-[#4c1f08] hover:bg-[#f1ead7] disabled:opacity-40 cursor-pointer"
-            >
-              −
-            </button>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={maxRedeem}
-              step={step}
-              value={pointsToRedeem}
-              onChange={(e) => onChange(Math.max(0, Math.min(maxRedeem, Number(e.target.value) || 0)))}
-              onBlur={(e) => onChange(clamp(e.target.value))}
-              className="h-9 w-full min-w-0 rounded-xl border border-[#d9cbbd] px-3 text-center text-sm font-bold text-[#3d2c2e] focus:outline-none focus:ring-2 focus:ring-[#8d593a]/40"
-            />
-            <button
-              type="button"
-              aria-label="เพิ่มเบี้ย 10"
-              disabled={pointsToRedeem >= maxRedeem}
-              onClick={() => onChange(clamp(pointsToRedeem + step))}
-              className="h-9 w-9 shrink-0 rounded-full border border-[#d9cbbd] text-lg font-bold text-[#4c1f08] hover:bg-[#f1ead7] disabled:opacity-40 cursor-pointer"
-            >
-              +
-            </button>
-          </div>
-          <p className="mt-2 text-[11px] text-[#6f675f]">
-            {pointsDiscount > 0
-              ? `ลด ฿${pointsDiscount.toLocaleString()} • `
-              : ""}
+      {/* แสดงตัวเลือกเสมอ — เบี้ยไม่ถึงขั้นต่ำจะกดไม่ได้ */}
+      <div className="mt-3 flex items-center gap-2">
+        <button
+          type="button"
+          aria-label="ลดเบี้ย 10"
+          disabled={!canUse || pointsToRedeem <= 0}
+          onClick={() => onChange(clamp(pointsToRedeem - step))}
+          className="h-9 w-9 shrink-0 rounded-full border border-[#d9cbbd] text-lg font-bold text-[#4c1f08] hover:bg-[#f1ead7] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          −
+        </button>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={maxRedeem}
+          step={step}
+          disabled={!canUse}
+          value={pointsToRedeem}
+          onChange={(e) => onChange(Math.max(0, Math.min(maxRedeem, Number(e.target.value) || 0)))}
+          onBlur={(e) => onChange(clamp(e.target.value))}
+          className="h-9 w-full min-w-0 rounded-xl border border-[#d9cbbd] px-3 text-center text-sm font-bold text-[#3d2c2e] focus:outline-none focus:ring-2 focus:ring-[#8d593a]/40 disabled:bg-[#f6f3ee] disabled:text-[#a09289]"
+        />
+        <button
+          type="button"
+          aria-label="เพิ่มเบี้ย 10"
+          disabled={!canUse || pointsToRedeem >= maxRedeem}
+          onClick={() => onChange(clamp(pointsToRedeem + step))}
+          className="h-9 w-9 shrink-0 rounded-full border border-[#d9cbbd] text-lg font-bold text-[#4c1f08] hover:bg-[#f1ead7] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          +
+        </button>
+      </div>
+      <p className="mt-2 text-[11px] text-[#6f675f]">
+        {canUse ? (
+          <>
+            {pointsDiscount > 0 ? `ลด ฿${pointsDiscount.toLocaleString()} • ` : ""}
             ใช้ขั้นต่ำ {REDEEM.MIN} เพิ่มทีละ {step} เบี้ย (สูงสุด {maxRedeem.toLocaleString()} เบี้ย ไม่รวมค่าจัดส่ง)
-          </p>
-        </>
-      ) : (
-        <p className="mt-2 text-[11px] text-[#6f675f]">ต้องมีอย่างน้อย {REDEEM.MIN} เบี้ยจึงจะใช้เป็นส่วนลดได้</p>
-      )}
+          </>
+        ) : (
+          `ต้องมีอย่างน้อย ${REDEEM.MIN} เบี้ยจึงจะใช้เป็นส่วนลดได้ • สะสมเบี้ยได้จากทุกคำสั่งซื้อ`
+        )}
+      </p>
     </div>
   );
 }
