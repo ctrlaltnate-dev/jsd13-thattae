@@ -197,7 +197,7 @@ export default function AdminUserList() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
       {/* ─────────────────────────────────────────────────────────────
           ส่วนหัว (Header & Breadcrumb)
       ────────────────────────────────────────────────────────────── */}
@@ -300,22 +300,22 @@ export default function AdminUserList() {
       ────────────────────────────────────────────────────────────── */}
       <div className="overflow-hidden rounded-3xl border border-[#f1ead7] bg-white shadow-sm">
         <div className="overflow-x-auto custom-scrollbar">
-          <table className="w-full min-w-[1040px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[980px] border-collapse text-left text-sm">
             <thead>
               <tr className="whitespace-nowrap border-b border-[#f1ead7] bg-[#fdfbf7] text-xs font-bold text-[#8d593a]">
-                <th className="px-5 py-3.5">ผู้ใช้งาน</th>
-                <th className="px-5 py-3.5">ข้อมูลติดต่อ</th>
-                <th className="px-5 py-3.5">Role</th>
-                <th className="px-5 py-3.5">Tier</th>
-                <th className="px-5 py-3.5">สุขภาพ / แพ้อาหาร</th>
-                <th className="px-5 py-3.5 text-right">การจัดการ</th>
+                <th className="px-4 py-3.5">ผู้ใช้งาน</th>
+                <th className="px-4 py-3.5">ข้อมูลติดต่อ</th>
+                <th className="px-4 py-3.5">Role</th>
+                <th className="px-4 py-3.5">Tier</th>
+                <th className="px-4 py-3.5">สุขภาพ / แพ้อาหาร</th>
+                <th className="px-4 py-3.5 text-right">การจัดการ</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#f8ede3]">
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
-                    <td className="px-5 py-4">
+                    <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
                         <div className="skeleton-warm h-10 w-10 rounded-full shrink-0" />
                         <div className="space-y-1.5">
@@ -324,20 +324,20 @@ export default function AdminUserList() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-4 py-3.5">
                       <div className="skeleton-warm h-3.5 w-24 rounded" />
                       <div className="skeleton-warm mt-1.5 h-3 w-36 rounded" />
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-4 py-3.5">
                       <div className="skeleton-warm h-6 w-20 rounded-full" />
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-4 py-3.5">
                       <div className="skeleton-warm h-6 w-16 rounded-full" />
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-4 py-3.5">
                       <div className="skeleton-warm h-5 w-24 rounded-md" />
                     </td>
-                    <td className="px-5 py-4 text-right">
+                    <td className="px-4 py-3.5 text-right">
                       <div className="flex justify-center gap-1.5">
                         <div className="skeleton-warm h-7 w-12 rounded-full" />
                         <div className="skeleton-warm h-7 w-12 rounded-full" />
@@ -359,7 +359,7 @@ export default function AdminUserList() {
                   return (
                     <tr key={uid} className="hover:bg-[#fffbf8] transition-colors">
                       {/* ผู้ใช้งาน (รูป/ตัวอักษรแรก + ชื่อ) */}
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <div
                             className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-bold text-sm ${isAdmin
@@ -373,8 +373,8 @@ export default function AdminUserList() {
                             <div className="font-bold text-[#4c1f08]">
                               {u.firstName} {u.lastName || ""}
                             </div>
-                            <div className="text-xs text-[#8d593a]">
-                              รหัส: {uid} • {u.gender === "male" ? "ชาย" : u.gender === "female" ? "หญิง" : "-"} (เลือด {u.bloodType || "-"})
+                            <div className="whitespace-nowrap text-xs text-[#8d593a]" title={`รหัส: ${uid}`}>
+                              #{String(uid).slice(-6)} • {u.gender === "male" ? "ชาย" : u.gender === "female" ? "หญิง" : "-"} (เลือด {u.bloodType || "-"})
                             </div>
                             <AuditStamp doc={u} />
                           </div>
@@ -382,13 +382,13 @@ export default function AdminUserList() {
                       </td>
 
                       {/* ข้อมูลติดต่อ */}
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-3.5">
                         <div className="font-medium text-[#4c1f08]">{u.email}</div>
                         <div className="text-xs text-[#7a5c4d]">{u.phone || "-"}</div>
                       </td>
 
                       {/* สิทธิ์ */}
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-3.5">
                         <span
                           className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${isAdmin
                             ? "border-purple-200 bg-purple-50 text-purple-800"
@@ -402,7 +402,7 @@ export default function AdminUserList() {
                       </td>
 
                       {/* ระดับสมาชิก (Tier) */}
-                      <td className="whitespace-nowrap px-5 py-4">
+                      <td className="whitespace-nowrap px-4 py-3.5">
                         {u.tierStatus ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[#f8ede3] px-2.5 py-0.5 text-xs font-semibold text-[#8b5e34]">
                             <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
@@ -419,7 +419,7 @@ export default function AdminUserList() {
                       </td>
 
                       {/* สุขภาพ / แพ้อาหาร */}
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-3.5">
                         {Array.isArray(u.conditions) && u.conditions.length > 0 ? (
                           <div className="flex max-w-[260px] flex-wrap gap-1" title={u.conditions.map(conditionLabel).join(", ")}>
                             {u.conditions.slice(0, 3).map((c) => (
@@ -442,7 +442,7 @@ export default function AdminUserList() {
                       </td>
 
                       {/* ปุ่มการจัดการ */}
-                      <td className="whitespace-nowrap px-5 py-4 text-right">
+                      <td className="whitespace-nowrap px-4 py-3.5 text-right">
                         {pendingDeleteId === uid ? (
                           <div className="inline-flex flex-col items-end gap-1.5">
                             <span className="text-xs font-bold text-red-600">
