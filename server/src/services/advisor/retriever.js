@@ -138,7 +138,7 @@ export async function findProductIdsByElement(element, limit = 6) {
 // ข้อมูลส่วนตัว (customer) — query ด้วย userId จาก token เท่านั้น
 // ---------------------------------------------------------------------------
 const ORDER_FIELDS =
-  "orderId orderStatus paymentStatus paymentMethod planDetails.planName grandTotal createdAt items.productName items.quantity";
+  "orderId orderStatus paymentStatus paymentMethod planDetails.planName grandTotal createdAt items.productName items.quantity trackingNumber shippingCarrier shippedAt";
 
 function toOrderSummary(o) {
   return {
@@ -150,6 +150,8 @@ function toOrderSummary(o) {
     total: o.grandTotal,
     date: o.createdAt ? new Date(o.createdAt).toISOString().slice(0, 10) : "",
     items: (o.items || []).map((i) => `${i.productName} x${i.quantity}`),
+    // เลขพัสดุ (มีเมื่อจัดส่งแล้ว) — ลูกค้าถาม AI ได้ว่า "เลขพัสดุของฉันคืออะไร"
+    ...(o.trackingNumber ? { trackingNumber: o.trackingNumber, carrier: o.shippingCarrier || "", shippedAt: o.shippedAt ? new Date(o.shippedAt).toISOString().slice(0, 10) : "" } : {}),
   };
 }
 
