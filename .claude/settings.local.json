@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check src/routes/v2/users.routes.js)",
+      "Bash(node --check src/routes/v2/images.routes.js)",
+      "Bash(node --check src/utils/gridfs.js)",
+      "Bash(node -e \"import\\('./src/routes/v2/index.js'\\).then\\(\\(\\)=>console.log\\('import ok'\\)\\)\")",
+      "Bash(npx eslint *)",
+      "Bash(npx vite *)",
+      "Bash(node -e ' *)",
+      "Bash(cd /e/PJ-G4-SP2/client/src && sed -n 112,122p App.jsx; cat components/ProtectedRoute.jsx | head -40; grep -n \"Stripe\\\\|STRIPE\" ../../server/.env 2>/dev/null | sed 's/=.*/=<hidden>/')",
+      "Read(//e/server/**)"
+    ]
+  }
+}
